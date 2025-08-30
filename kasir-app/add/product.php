@@ -1,6 +1,6 @@
 <?php
 
-include '../../private/middleware/app.php';
+include '../middleware/app.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $productName = htmlspecialchars(trim($_POST['product_name']));
   $categoryId = htmlspecialchars(trim($_POST['category_id'])); // Mengambil ID kategori dari dropdown
@@ -9,17 +9,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   // Validasi input
   if (!$productName || !$categoryId || !is_numeric($price) || !is_numeric($stock) || $price <= 0 || $stock < 0) {
-    header("Location: ../master_data.php?error=Semua field harus diisi dengan benar dan harga harus lebih dari 0, stok tidak boleh negatif.");
+    header("Location: ../data_admin.php?error=Semua field harus diisi dengan benar dan harga harus lebih dari 0, stok tidak boleh negatif.");
     exit();
   } else {
     // Menambahkan produk ke database
     try {
       $stmt = $pdo->prepare("INSERT INTO products (name, category_id, price, stock) VALUES (?, ?, ?, ?)");
       $stmt->execute([$productName, $categoryId, $price, $stock]);
-      header("Location: ../master_data.php?success=Produk berhasil ditambahkan!");
+      header("Location: ../data_admin.php?success=Produk berhasil ditambahkan!");
       exit();
     } catch (Exception $e) {
-      header("Location: ../master_data.php?error=Gagal menambahkan produk: " . urlencode($e->getMessage()));
+      header("Location: ../data_admin.php?error=Gagal menambahkan produk: " . urlencode($e->getMessage()));
       exit();
     }
   }

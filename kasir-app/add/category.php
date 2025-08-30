@@ -1,7 +1,7 @@
 <?php
 // Memproses penambahan kategori
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-  include '../../private/middleware/app.php'; // Pastikan untuk menyertakan koneksi database
+  include '../middleware/app.php'; // Pastikan untuk menyertakan koneksi database
 
   // Validasi input
   $name = isset($_POST['category_name']) ? htmlspecialchars(trim($_POST['category_name'])) : '';
@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
   // Pastikan semua field terisi
   if (empty($name) || empty($description)) {
-    header("Location: ../master_data.php?error=Semua field harus diisi!"); // Redirect ke halaman error
+    header("Location: ../data_admin.php?error=Semua field harus diisi!"); // Redirect ke halaman error
     exit;
   }
 
@@ -17,10 +17,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt = $pdo->prepare("INSERT INTO categories (name, description) VALUES (?, ?)");
     $stmt->execute([$name, $description]);
 
-    header("Location: ../master_data.php?success=Kategori berhasil ditambahkan!"); // Arahkan ke daftar kategori
+    header("Location: ../data_admin.php?success=Kategori berhasil ditambahkan!"); // Arahkan ke daftar kategori
     exit;
   } catch (Exception $e) {
-    header("Location: ../master_data.php?error=Gagal menambahkan kategori: " . urlencode($e->getMessage())); // Redirect ke halaman error
+    header("Location: ../data_admin.php?error=Gagal menambahkan kategori: " . urlencode($e->getMessage())); // Redirect ke halaman error
     exit;
   }
 }

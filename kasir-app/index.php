@@ -3,7 +3,7 @@ session_start(); // Memulai sesi
 
 // Cek apakah admin sudah login
 if (!isset($_SESSION['admin_name'])) {
-  header('Location: master/login.php'); // Arahkan ke halaman login jika belum login
+  header('Location: login.php'); // Arahkan ke halaman login jika belum login
   exit();
 }
 ?>

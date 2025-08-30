@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = "Semua field harus diisi dengan benar.";
   } else {
     if (addAdmin($name, $email, $password)) {
-      header("Location: ../master_data.php?success=Admin berhasil ditambahkan!");
+      header("Location: ../data_admin.php?success=Admin berhasil ditambahkan!");
       exit;
     } else {
       $error = "Gagal menambahkan admin.";

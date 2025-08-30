@@ -1,7 +1,7 @@
 <?php
 // Memproses penambahan pelanggan
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-  include '../../private/middleware/app.php'; // Pastikan untuk menyertakan koneksi database
+  include '../middleware/app.php'; // Pastikan untuk menyertakan koneksi database
 
   // Validasi input
   $name = isset($_POST['customer_name']) ? htmlspecialchars(trim($_POST['customer_name'])) : '';
@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
   // Pastikan semua field terisi
   if (empty($name) || empty($email) || empty($phone) || empty($address)) {
-    header("Location: /master/error.php?message=Semua field harus diisi!"); // Redirect ke halaman error
+    header("Location: /errors/.php?message=Semua field harus diisi!"); // Redirect ke halaman error
     exit;
   }
 
@@ -19,10 +19,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $stmt = $pdo->prepare("INSERT INTO customers (name, email, phone, address) VALUES (?, ?, ?, ?)");
     $stmt->execute([$name, $email, $phone, $address]);
 
-    header("Location: ../master_data.php"); // Arahkan ke daftar pelanggan setelah berhasil
+    header("Location: ../data_admin.php"); // Arahkan ke daftar pelanggan setelah berhasil
     exit;
   } catch (Exception $e) {
-    header("Location: /master/error.php?message=Gagal menambahkan pelanggan: " . urlencode($e->getMessage())); // Redirect ke halaman error
+    header("Location: /errors/.php?message=Gagal menambahkan pelanggan: " . urlencode($e->getMessage())); // Redirect ke halaman error
     exit;
   }
 }

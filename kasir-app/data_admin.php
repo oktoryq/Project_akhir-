@@ -90,11 +90,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_data'])) {
     }
 
     $_SESSION['success_message'] = "Data berhasil diperbarui.";
-    header('Location: master_data.php');
+    header('Location: data_admin.php');
     exit();
   } catch (PDOException $e) {
     $_SESSION['error_message'] = "Gagal memperbarui data: " . $e->getMessage();
-    header('Location: master_data.php');
+    header('Location: data_admin.php');
     exit();
   }
 }
@@ -122,7 +122,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_data'])) {
     $_SESSION['error_message'] = "Gagal menghapus data.";
   }
 
-  header('Location: master_data.php');
+  header('Location: data_admin.php');
   exit();
 }
 
@@ -174,11 +174,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_data'])) {
     }
 
     $_SESSION['success_message'] = "Data baru berhasil ditambahkan.";
-    header('Location: master_data.php');
+    header('Location: data_admin.php');
     exit();
   } catch (PDOException $e) {
     $_SESSION['error_message'] = "Gagal menambahkan data: " . $e->getMessage();
-    header('Location: master_data.php');
+    header('Location: data_admin.php');
     exit();
   }
 }
@@ -257,7 +257,6 @@ $paginated_admins = paginate($admins, $current_page, $items_per_page);
       font-family: 'Poppins', sans-serif;
       background-color: #f0f4f8;
       color: #333;
-      background-image:("images/webiru.jpg");
     }
 
     .header {
